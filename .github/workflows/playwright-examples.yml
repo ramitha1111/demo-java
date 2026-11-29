@@ -17,6 +17,7 @@ on:
 jobs:
   formatting:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - name: Set up Java
@@ -35,6 +36,7 @@ jobs:
 
   standalone:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     permissions:
       checks: write
       contents: read
@@ -61,6 +63,7 @@ jobs:
 
   suite:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     permissions:
       checks: write
       contents: read
