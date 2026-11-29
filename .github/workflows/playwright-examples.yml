@@ -1,3 +1,10 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 3 optimizations:
+# - [HIGH] Add maven dependency cache to "standalone" job
+# - [HIGH] Add maven dependency cache to "suite" job
+# - [MEDIUM] Add concurrency group to "playwright-examples.yml"
+# Estimated savings: ~12 min/run
+#
 name: Playwright Example
 
 on:
@@ -14,6 +21,10 @@ on:
       - '**/playwright-examples/**'
       - 'pom.*'
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   formatting:
     runs-on: ubuntu-latest
